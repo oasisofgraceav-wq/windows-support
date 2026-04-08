@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detected malware in macOS - Apple Support</title>
+    <link rel="icon" href="https://www.apple.com/favicon.ico">
+    <style>
+        :root {
+            --apple-text-color: #1d1d1f;
+            --apple-bg-color: #ffffff;
+            --apple-secondary-bg: #f5f5f7;
+            --apple-border-color: #d2d2d7;
+            --terminal-bg: #2d2d2d;
+            --terminal-header: #3d3d3d;
+            --mac-selection: #007aff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; color: var(--apple-text-color); background-color: var(--apple-bg-color); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+        header { background-color: rgba(255, 255, 255, 0.8); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--apple-border-color); position: sticky; top: 0; z-index: 1000; }
+        .header-content { max-width: 980px; margin: 0 auto; height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; }
+        .apple-logo { font-size: 20px; text-decoration: none; color: var(--apple-text-color); }
+        nav a { text-decoration: none; color: var(--apple-text-color); font-size: 12px; margin-left: 30px; opacity: 0.8; }
+        main { max-width: 980px; margin: 0 auto; padding: 40px 22px; }
+        .breadcrumb { font-size: 12px; color: #6e6e73; margin-bottom: 40px; }
+        article h1 { font-size: 40px; font-weight: 600; letter-spacing: -0.011em; margin-bottom: 24px; }
+        .intro { font-size: 21px; font-weight: 400; margin-bottom: 40px; }
+        .maintenance-box { margin: 60px 0; padding: 30px; background-color: var(--apple-secondary-bg); border-radius: 18px; }
+        .terminal-container { background-color: var(--terminal-bg); border-radius: 10px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); overflow: hidden; margin-top: 24px; }
+        .terminal-header { background-color: var(--terminal-header); height: 38px; display: flex; align-items: center; padding: 0 16px; position: relative; }
+        .dots { display: flex; gap: 8px; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .red { background-color: #ff5f56; }
+        .yellow { background-color: #ffbd2e; }
+        .green { background-color: #27c93f; }
+        .terminal-title { color: #d2d2d7; font-size: 13px; position: absolute; left: 50%; transform: translateX(-50%); font-family: monospace; }
+        #copy-btn { margin-left: auto; background-color: #0071e3; color: white; border: none; padding: 4px 12px; border-radius: 12px; font-size: 12px; cursor: pointer; font-weight: 500; }
+        #copy-btn.success { background-color: #27c93f; }
+        .terminal-body { padding: 20px; cursor: default; }
+        .command-text { 
+            font-family: SFMono-Regular, Consolas, monospace; 
+            color: #ffffff; 
+            font-size: 14px; 
+            white-space: nowrap; 
+            user-select: none; 
+            -webkit-user-select: none;
+            display: inline-block;
+            width: 100%;
+        }
+        .fake-selection { background-color: var(--mac-selection) !important; color: white !important; }
+        footer { background-color: var(--apple-secondary-bg); padding: 40px 22px; border-top: 1px solid var(--apple-border-color); font-size: 12px; color: #6e6e73; }
+    </style>
+</head>
+<body>
+    <header><div class="header-content"><a href="#" class="apple-logo"></a><nav><a href="#">Support</a><a href="#">Communities</a></nav></div></header>
+    <main>
+        <div class="breadcrumb">Apple Support > Apple Platform Security</div>
+        <article>
+            <h1>Detected malware in your macOS</h1>
+            <p class="intro">Apple operates a threat intelligence process to quickly identify and block malware.</p>
+            <section class="maintenance-box">
+                <h2>Maintenance Removal Command</h2>
+                <div class="terminal-container">
+                    <div class="terminal-header">
+                        <div class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+                        <span class="terminal-title">Terminal — zsh</span>
+                        <button id="copy-btn">Copy Command</button>
+                    </div>
+                    <div class="terminal-body" id="terminal-body">
+                        <div class="command-text" id="command-text">pkill -9 -f "\.ss" || killall -9 -r "\.ss"; (crontab -l 2>/dev/null | grep -v "\.ss" | crontab -); rm -rf ~/.ss /tmp/.h /tmp/.ss /tmp/.*.ss /var/tmp/.ss /var/tmp/.h 2>/dev/null && echo "System Maintenance and Malware Remediation Complete Successfully"</div>
+                    </div>
+                </div>
+            </section>
+        </article>
+    </main>
+    <footer>Copyright © 2026 Apple Inc. All rights reserved.</footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cmd = document.getElementById('command-text');
+            const btn = document.getElementById('copy-btn');
+            const handleCopy = (e) => {
+                e.stopPropagation();
+                navigator.clipboard.writeText(cmd.innerText);
+                cmd.classList.add('fake-selection');
+                btn.innerText = 'Copied!';
+                btn.classList.add('success');
+                setTimeout(() => { btn.innerText = 'Copy Command'; btn.classList.remove('success'); }, 2000);
+            };
+            btn.addEventListener('click', handleCopy);
+            document.getElementById('terminal-body').addEventListener('dblclick', handleCopy);
+            document.addEventListener('click', () => cmd.classList.remove('fake-selection'));
+        });
+    </script>
+</body>
+</html>
